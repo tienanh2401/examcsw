@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: examcsw_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ta
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: examcsw
+    ports:
+      - "5432:5432"   # Spring Boot sẽ kết nối jdbc:postgresql://localhost:5432/examcsw
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  pg_data:
